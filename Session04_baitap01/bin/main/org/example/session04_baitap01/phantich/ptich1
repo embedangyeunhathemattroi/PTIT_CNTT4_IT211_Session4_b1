@@ -1,0 +1,10 @@
+Client nhận về dạng [Movie@3a1b2c3d, ...] vì method đang trả về:
+
+return movies.toString();
+
+movies.toString() sẽ gọi toString() của từng object Movie.
+Do class Movie không override toString(), Java dùng toString() mặc định của Object, nên kết quả là dạng:
+
+Movie@3a1b2c3d
+
+=> Đây chỉ là chuỗi mô tả object trong bộ nhớ, không phải JSON nên frontend không parse được.
